@@ -1,0 +1,28 @@
+{
+  "name": "mcphub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The open registry for MCP servers — monorepo",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Diwakarsrd/MCPHUB.git"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.js",
+    "build": "npm run build --workspace=cli",
+    "test": "npm run test --workspace=cli",
+    "lint": "npm run lint --workspace=cli",
+    "dev:cli": "npm run dev --workspace=cli",
+    "dev:web": "npx serve website"
+  },
+  "workspaces": [
+    "cli"
+  ],
+  "devDependencies": {
+    "serve": "^14.2.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

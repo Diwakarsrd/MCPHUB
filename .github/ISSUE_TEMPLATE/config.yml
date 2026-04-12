@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Discord community
+    url: https://discord.gg/mcphub
+    about: Questions, ideas, and general discussion
+  - name: Submit a server
+    url: https://github.com/Diwakarsrd/MCPHUB/blob/main/CONTRIBUTING.md
+    about: How to add your MCP server to the registry

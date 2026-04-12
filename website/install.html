@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Install MCPHub</title>
+<meta name="description" content="Install any MCP server in one command. The open registry for Model Context Protocol servers."/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0a0a0a;--ink2:#2e2e2e;--ink3:#5a5a5a;--ink4:#9a9a9a;
+  --bg:#fafaf6;--bg2:#f2f2ec;--bg3:#eaeae2;
+  --b:#e0e0d8;--b2:#c8c8be;
+  --green:#0a5e45;--gl:#d0ede3;--gt:#073d2d;
+  --sans:'DM Sans',sans-serif;--mono:'DM Mono',monospace;--serif:'Instrument Serif',serif
+}
+@media(prefers-color-scheme:dark){:root{
+  --ink:#edede9;--ink2:#bebeba;--ink3:#747470;--ink4:#424240;
+  --bg:#111110;--bg2:#181816;--bg3:#1e1e1c;
+  --b:#2a2a26;--b2:#383832;
+  --green:#1a9e72;--gl:#0a2920;--gt:#5dcaa5
+}}
+html{font-size:15px}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+
+.topbar{padding:0 2rem;height:54px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--b);background:var(--bg)}
+.logo{font-family:var(--serif);font-size:19px;font-style:italic;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo-badge{font-style:normal;font-family:var(--mono);font-size:9px;background:var(--gl);color:var(--gt);padding:2px 6px;border-radius:3px;letter-spacing:.5px}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.gh-link{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink3);text-decoration:none;padding:5px 12px;border:1px solid var(--b2);border-radius:6px;transition:all .12s}
+.gh-link:hover{color:var(--ink);border-color:var(--ink)}
+.gh-link svg{width:14px;height:14px}
+
+.main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem 1.5rem}
+
+.hero-label{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--ink4);text-transform:uppercase;margin-bottom:1.25rem;display:flex;align-items:center;gap:8px}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+h1{font-family:var(--serif);font-size:clamp(36px,5vw,56px);font-weight:400;letter-spacing:-1.5px;line-height:1.07;text-align:center;color:var(--ink);margin-bottom:1rem}
+h1 em{font-style:italic;color:var(--green)}
+
+.sub{font-size:16px;color:var(--ink3);line-height:1.65;text-align:center;max-width:480px;font-weight:300;margin-bottom:2.5rem}
+
+/* ── INSTALL STEPS ── */
+.install-card{width:100%;max-width:560px;background:var(--bg2);border:1px solid var(--b);border-radius:16px;overflow:hidden;margin-bottom:1.5rem}
+.install-step{padding:1.25rem 1.5rem;border-bottom:1px solid var(--b)}
+.install-step:last-child{border-bottom:none}
+.step-header{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.step-n{width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-family:var(--mono);font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-n.done{background:var(--green)}
+.step-title{font-size:14px;font-weight:500;color:var(--ink)}
+.step-desc{font-size:13px;color:var(--ink3);font-weight:300;margin-bottom:10px;line-height:1.55}
+.cmd-row{display:flex;align-items:center;background:var(--bg3);border:1px solid var(--b);border-radius:8px;padding:10px 14px;gap:12px;overflow-x:auto}
+.cmd-prompt{font-family:var(--mono);font-size:12px;color:var(--ink4);flex-shrink:0}
+.cmd-text{font-family:var(--mono);font-size:13px;color:var(--ink);flex:1;white-space:nowrap}
+.cmd-copy{font-family:var(--mono);font-size:10px;padding:4px 12px;border:1px solid var(--b2);border-radius:5px;background:var(--bg2);color:var(--ink3);cursor:pointer;flex-shrink:0;transition:all .12s;letter-spacing:.2px}
+.cmd-copy:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.cmd-copy.done{background:var(--green);border-color:var(--green);color:#fff}
+
+/* ── METHOD SWITCHER ── */
+.method-tabs{display:flex;gap:0;background:var(--bg3);border:1px solid var(--b);border-radius:8px;overflow:hidden;margin-bottom:10px}
+.method-tab{flex:1;padding:7px 0;text-align:center;font-size:12px;font-family:var(--mono);cursor:pointer;border:none;background:transparent;color:var(--ink3);transition:all .12s}
+.method-tab.on{background:var(--ink);color:var(--bg)}
+
+/* ── SERVER QUICK INSTALL ── */
+.servers-quick{width:100%;max-width:560px;margin-bottom:2rem}
+.servers-quick-title{font-size:13px;color:var(--ink3);margin-bottom:10px;text-align:center;font-family:var(--mono)}
+.servers-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chip{font-family:var(--mono);font-size:11px;padding:5px 12px;border:1px solid var(--b);border-radius:100px;background:var(--bg2);color:var(--ink2);cursor:pointer;transition:all .12s;display:flex;align-items:center;gap:6px}
+.chip:hover{border-color:var(--green);color:var(--green)}
+.chip.active{border-color:var(--green);background:var(--gl);color:var(--gt)}
+.chip-cat{font-size:9px;color:var(--ink4);background:var(--bg3);padding:1px 5px;border-radius:2px}
+
+/* ── SELECTED SERVER PREVIEW ── */
+.server-preview{width:100%;max-width:560px;background:var(--bg2);border:1px solid var(--b);border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:1.5rem;display:none}
+.server-preview.show{display:block}
+.sp-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
+.sp-name{font-family:var(--serif);font-size:20px;font-weight:400;color:var(--ink);letter-spacing:-.2px}
+.sp-by{font-family:var(--mono);font-size:11px;color:var(--ink4);margin-top:2px}
+.sp-flag{font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:3px;background:var(--ink);color:var(--bg)}
+.sp-desc{font-size:13px;color:var(--ink3);line-height:1.6;margin-bottom:12px;font-weight:300}
+.sp-tools{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.sp-tool{font-family:var(--mono);font-size:10px;color:var(--ink4);border:1px solid var(--b);padding:2px 8px;border-radius:3px}
+
+/* ── SUCCESS STATE ── */
+.success-box{display:none;width:100%;max-width:560px;background:var(--gl);border:1px solid #a0d8c0;border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:1.5rem;text-align:center}
+.success-box.show{display:block}
+.success-icon{width:36px;height:36px;border-radius:50%;background:var(--green);margin:0 auto 10px;display:flex;align-items:center;justify-content:center}
+.success-icon svg{width:18px;height:18px;color:#fff}
+.success-title{font-family:var(--serif);font-size:18px;font-style:italic;color:var(--gt);margin-bottom:4px}
+.success-sub{font-size:13px;color:var(--gt);opacity:.8}
+
+/* ── LINKS ── */
+.bottom-links{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap}
+.bottom-link{font-size:13px;color:var(--ink3);text-decoration:none;display:flex;align-items:center;gap:5px;transition:color .12s}
+.bottom-link:hover{color:var(--green)}
+.bottom-link svg{width:13px;height:13px;opacity:.6}
+
+footer{padding:1.5rem 2rem;border-top:1px solid var(--b);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.foot-l{font-family:var(--serif);font-size:15px;font-style:italic;color:var(--ink4)}
+.foot-r{font-family:var(--mono);font-size:11px;color:var(--ink4)}
+
+@media(max-width:520px){.step-title{font-size:13px}.cmd-text{font-size:12px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="logo" href="./index.html">MCPHub <span class="logo-badge">open source</span></a>
+  <div class="topbar-right">
+    <a class="gh-link" href="https://github.com/Diwakarsrd/MCPHUB" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      GitHub
+    </a>
+  </div>
+</div>
+
+<div class="main">
+  <div class="hero-label"><span class="hero-dot"></span>Model Context Protocol &middot; open registry</div>
+  <h1>Install any MCP server.<br><em>In one command.</em></h1>
+  <p class="sub">Pick a server below, copy the install command, and your AI agent has a new tool. Free, open source, no accounts.</p>
+
+  <!-- SERVER PICKER -->
+  <div class="servers-quick">
+    <div class="servers-quick-title">Pick a server to install</div>
+    <div class="servers-chips" id="chips"></div>
+  </div>
+
+  <!-- SERVER PREVIEW -->
+  <div class="server-preview" id="server-preview">
+    <div class="sp-header">
+      <div>
+        <div class="sp-name" id="sp-name"></div>
+        <div class="sp-by" id="sp-by"></div>
+      </div>
+      <div class="sp-flag" id="sp-flag"></div>
+    </div>
+    <div class="sp-desc" id="sp-desc"></div>
+    <div class="sp-tools" id="sp-tools"></div>
+    <div class="cmd-row">
+      <span class="cmd-prompt">$</span>
+      <span class="cmd-text" id="sp-cmd"></span>
+      <button class="cmd-copy" id="sp-copy" onclick="copyServer()">copy</button>
+    </div>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success-box" id="success-box">
+    <div class="success-icon">
+      <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l4 4 8-8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="success-title">Command copied</div>
+    <div class="success-sub" id="success-sub">Paste in your terminal, then restart Claude Desktop</div>
+  </div>
+
+  <!-- INSTALL STEPS -->
+  <div class="install-card">
+
+    <div class="install-step">
+      <div class="step-header">
+        <div class="step-n">1</div>
+        <div class="step-title">Install the CLI (one time)</div>
+      </div>
+      <p class="step-desc">Install mcphub globally. Requires Node.js 18 or later.</p>
+      <div class="method-tabs">
+        <button class="method-tab on" onclick="setMethod('npm',this)">npm</button>
+        <button class="method-tab" onclick="setMethod('npx',this)">npx (no install)</button>
+      </div>
+      <div class="cmd-row" id="install-cmd-row">
+        <span class="cmd-prompt">$</span>
+        <span class="cmd-text" id="install-cmd-text">npm install -g mcphub</span>
+        <button class="cmd-copy" onclick="copyInstall(this)">copy</button>
+      </div>
+    </div>
+
+    <div class="install-step">
+      <div class="step-header">
+        <div class="step-n">2</div>
+        <div class="step-title">Install a server</div>
+      </div>
+      <p class="step-desc">Pick any server from the list above and run its install command. The CLI writes to your config automatically.</p>
+      <div class="cmd-row">
+        <span class="cmd-prompt">$</span>
+        <span class="cmd-text">mcphub install <span style="color:var(--ink4)">[server-name]</span></span>
+      </div>
+    </div>
+
+    <div class="install-step">
+      <div class="step-header">
+        <div class="step-n">3</div>
+        <div class="step-title">Restart Claude Desktop</div>
+      </div>
+      <p class="step-desc">Quit and reopen Claude Desktop. Your new server and its tools are ready to use.</p>
+      <div style="background:var(--bg3);border:1px solid var(--b);border-radius:8px;padding:10px 14px;font-size:13px;color:var(--ink3);font-family:var(--mono)">
+        Claude Desktop → Quit → Reopen
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MORE COMMANDS -->
+  <div style="width:100%;max-width:560px;margin-bottom:2rem">
+    <div style="font-size:11px;font-family:var(--mono);color:var(--ink4);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;text-align:center">Other useful commands</div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div class="cmd-row" style="background:var(--bg2)">
+        <span class="cmd-prompt">$</span>
+        <span class="cmd-text" style="font-size:12px">mcphub search "vector search"</span>
+        <span style="font-size:11px;color:var(--ink4);font-family:var(--mono);flex-shrink:0">search</span>
+      </div>
+      <div class="cmd-row" style="background:var(--bg2)">
+        <span class="cmd-prompt">$</span>
+        <span class="cmd-text" style="font-size:12px">mcphub list</span>
+        <span style="font-size:11px;color:var(--ink4);font-family:var(--mono);flex-shrink:0">see installed</span>
+      </div>
+      <div class="cmd-row" style="background:var(--bg2)">
+        <span class="cmd-prompt">$</span>
+        <span class="cmd-text" style="font-size:12px">mcphub info stripe</span>
+        <span style="font-size:11px;color:var(--ink4);font-family:var(--mono);flex-shrink:0">see tools</span>
+      </div>
+      <div class="cmd-row" style="background:var(--bg2)">
+        <span class="cmd-prompt">$</span>
+        <span class="cmd-text" style="font-size:12px">mcphub remove slack</span>
+        <span style="font-size:11px;color:var(--ink4);font-family:var(--mono);flex-shrink:0">uninstall</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-links">
+    <a class="bottom-link" href="./index.html">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="12" height="12" rx="2"/><path d="M4 5h6M4 7h4" stroke-linecap="round"/></svg>
+      Browse all servers
+    </a>
+    <a class="bottom-link" href="https://github.com/Diwakarsrd/MCPHUB" target="_blank" rel="noopener">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="5" r="3"/><path d="M1 13c0-3 2.7-5 6-5s6 2 6 5" stroke-linecap="round"/></svg>
+      GitHub
+    </a>
+    <a class="bottom-link" href="https://github.com/Diwakarsrd/MCPHUB/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">
+      <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1v12M1 7h12" stroke-linecap="round"/></svg>
+      Submit your server
+    </a>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-l">MCPHub</div>
+  <div class="foot-r">Free &amp; open source &middot; MIT license</div>
+</footer>
+
+<script>
+const SERVERS=[
+  {name:"filesystem",by:"modelcontextprotocol",cat:"Storage",official:true,desc:"Read, write, move, and search files on your local machine.",tools:["read_file","write_file","list_directory","search_files"],cmd:"npx @modelcontextprotocol/server-filesystem ~/Documents"},
+  {name:"github",by:"modelcontextprotocol",cat:"Dev Tools",official:true,desc:"Full GitHub API — repos, issues, PRs, releases, and code search.",tools:["list_repos","create_issue","search_code","get_pull_request","push_files"],cmd:"npx @modelcontextprotocol/server-github"},
+  {name:"postgres",by:"modelcontextprotocol",cat:"Databases",official:true,desc:"Connect to PostgreSQL. Run queries and inspect schemas.",tools:["query","execute","list_tables","describe_table"],cmd:"npx @modelcontextprotocol/server-postgres postgresql://localhost/mydb"},
+  {name:"memory",by:"modelcontextprotocol",cat:"AI/ML",official:true,desc:"Persistent knowledge graph memory across AI sessions.",tools:["create_entities","create_relations","search_nodes","open_nodes"],cmd:"npx @modelcontextprotocol/server-memory"},
+  {name:"brave-search",by:"modelcontextprotocol",cat:"Search",official:true,desc:"Real-time web search via Brave. No tracking.",tools:["brave_web_search","brave_local_search"],cmd:"npx @modelcontextprotocol/server-brave-search"},
+  {name:"sqlite",by:"modelcontextprotocol",cat:"Databases",official:true,desc:"Local SQLite database — no server required.",tools:["read_query","write_query","list_tables","create_table"],cmd:"npx @modelcontextprotocol/server-sqlite ./my-database.db"},
+  {name:"slack",by:"modelcontextprotocol",cat:"Productivity",official:true,desc:"Post messages, read channels, search Slack.",tools:["slack_post_message","slack_list_channels","slack_search_messages"],cmd:"npx @modelcontextprotocol/server-slack"},
+  {name:"git",by:"modelcontextprotocol",cat:"Dev Tools",official:true,desc:"Run Git operations on local repositories.",tools:["git_status","git_diff","git_log","git_commit"],cmd:"uvx mcp-server-git --repository /path/to/repo"},
+  {name:"fetch",by:"modelcontextprotocol",cat:"APIs",official:true,desc:"Fetch any URL, returns clean markdown.",tools:["fetch"],cmd:"uvx mcp-server-fetch"},
+  {name:"stripe",by:"stripe",cat:"Payments",official:true,desc:"Live Stripe data — customers, invoices, subscriptions.",tools:["list_customers","list_invoices","retrieve_balance"],cmd:"npx @stripe/mcp --tools=all"},
+  {name:"notion",by:"makenotion",cat:"Productivity",official:true,desc:"Read and write Notion pages and databases.",tools:["notion_retrieve_page","notion_create_page","notion_query_database"],cmd:"npx @notionhq/notion-mcp-server"},
+  {name:"redis",by:"redis",cat:"Databases",official:true,desc:"Get, set, expire keys and pub/sub in Redis.",tools:["get","set","delete","keys"],cmd:"npx @redis/mcp-server"},
+  {name:"docker",by:"ckreiling",cat:"Dev Tools",official:false,desc:"List containers, stream logs, exec commands.",tools:["list_containers","get_logs","exec_in_container"],cmd:"npx mcp-server-docker"},
+  {name:"linear",by:"linear",cat:"Dev Tools",official:true,desc:"Create issues, update projects in Linear.",tools:["create_issue","list_issues","update_issue"],cmd:"npx mcp-linear"},
+  {name:"qdrant",by:"qdrant",cat:"AI/ML",official:true,desc:"Semantic vector search for RAG pipelines.",tools:["qdrant_store_memory","qdrant_find_memories"],cmd:"npx mcp-server-qdrant"},
+  {name:"sentry",by:"getsentry",cat:"Dev Tools",official:true,desc:"Query Sentry errors and stacktraces.",tools:["list_issues","get_issue_details","list_projects"],cmd:"uvx mcp-server-sentry --auth-token YOUR_TOKEN"},
+  {name:"vercel",by:"vercel",cat:"Cloud",official:true,desc:"Manage Vercel deployments and projects.",tools:["list_projects","get_deployment","list_deployments"],cmd:"npx @vercel/mcp-adapter"},
+  {name:"arxiv",by:"blazickjp",cat:"Research",official:false,desc:"Search and read arXiv research papers.",tools:["search_papers","get_paper","download_paper"],cmd:"uvx arxiv-mcp-server"},
+];
+
+let selected=null;
+let installMode='npm';
+
+function renderChips(){
+  const wrap=document.getElementById('chips');
+  wrap.innerHTML=SERVERS.map((s,i)=>`
+    <div class="chip${selected===i?' active':''}" onclick="selectServer(${i})">
+      ${s.name}
+      <span class="chip-cat">${s.cat}</span>
+    </div>`).join('');
+}
+
+function selectServer(i){
+  selected=i;
+  renderChips();
+  const s=SERVERS[i];
+  document.getElementById('server-preview').classList.add('show');
+  document.getElementById('sp-name').textContent=s.name;
+  document.getElementById('sp-by').textContent='by '+s.by;
+  document.getElementById('sp-flag').textContent=s.official?'official':'community';
+  document.getElementById('sp-flag').style.background=s.official?'var(--ink)':'var(--bg3)';
+  document.getElementById('sp-flag').style.color=s.official?'var(--bg)':'var(--ink3)';
+  document.getElementById('sp-flag').style.border=s.official?'none':'1px solid var(--b)';
+  document.getElementById('sp-desc').textContent=s.desc;
+  document.getElementById('sp-tools').innerHTML=s.tools.map(t=>`<span class="sp-tool">${t}</span>`).join('');
+  document.getElementById('sp-cmd').textContent=s.cmd;
+  document.getElementById('success-box').classList.remove('show');
+  document.getElementById('sp-copy').textContent='copy';
+  document.getElementById('sp-copy').classList.remove('done');
+}
+
+function copyServer(){
+  const s=SERVERS[selected];
+  if(!s)return;
+  try{navigator.clipboard.writeText(s.cmd);}catch(e){}
+  const btn=document.getElementById('sp-copy');
+  btn.textContent='copied';btn.classList.add('done');
+  const box=document.getElementById('success-box');
+  box.classList.add('show');
+  document.getElementById('success-sub').textContent=`"${s.cmd}" copied — paste in your terminal, then restart Claude Desktop`;
+  setTimeout(()=>{btn.textContent='copy';btn.classList.remove('done');},2000);
+}
+
+function setMethod(mode,tab){
+  installMode=mode;
+  document.querySelectorAll('.method-tab').forEach(t=>t.classList.remove('on'));
+  tab.classList.add('on');
+  const txt=document.getElementById('install-cmd-text');
+  txt.textContent=mode==='npm'?'npm install -g mcphub':'npx mcphub install [server-name]';
+}
+
+function copyInstall(btn){
+  const cmd=document.getElementById('install-cmd-text').textContent;
+  try{navigator.clipboard.writeText(cmd);}catch(e){}
+  btn.textContent='copied';btn.classList.add('done');
+  setTimeout(()=>{btn.textContent='copy';btn.classList.remove('done');},1600);
+}
+
+renderChips();
+selectServer(0);
+</script>
+</body>
+</html>

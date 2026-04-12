@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>MCPHub — Open Registry for MCP Servers</title>
+<meta name="description" content="Discover, install, and publish Model Context Protocol servers. Community-maintained. Free and open source."/>
+<meta property="og:title" content="MCPHub — Open Registry for MCP Servers"/>
+<meta property="og:description" content="The community registry for MCP servers. Discover and install in one command. Free, open source, no lock-in."/>
+<meta property="og:type" content="website"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0a0a0a;--ink2:#2e2e2e;--ink3:#5a5a5a;--ink4:#9a9a9a;
+  --s:#ffffff;--s2:#f8f8f6;--s3:#f1f1ed;--s4:#eaeae6;
+  --b:#e2e2dc;--b2:#c8c8c0;
+  --green:#0F6E56;--gl:#d6f0e6;--gt:#085041;
+  --mono:'DM Mono',monospace;
+  --sans:'DM Sans',sans-serif;
+  --serif:'Instrument Serif',serif;
+  --max:1120px;--r:6px;--r2:10px;--r3:14px;--r4:18px
+}
+@media(prefers-color-scheme:dark){:root{
+  --ink:#ededeb;--ink2:#c0c0bc;--ink3:#767672;--ink4:#464642;
+  --s:#111110;--s2:#181817;--s3:#1e1e1c;--s4:#242422;
+  --b:#2c2c28;--b2:#3a3a34;
+  --green:#1D9E75;--gl:#0a2920;--gt:#5DCAA5
+}}
+html{font-size:14px;scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--s2);color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh}
+
+nav{background:var(--s);border-bottom:1px solid var(--b);height:56px;display:flex;align-items:center;padding:0 2rem;position:sticky;top:0;z-index:100}
+.nav-inner{width:100%;max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.wordmark{font-family:var(--serif);font-size:20px;font-style:italic;color:var(--ink);display:flex;align-items:center;gap:9px;text-decoration:none}
+.wm-badge{font-style:normal;font-family:var(--mono);font-size:10px;background:var(--gl);color:var(--gt);padding:2px 7px;border-radius:3px;letter-spacing:.5px}
+.nav-links{display:flex}
+.nav-links a{font-size:13px;color:var(--ink3);padding:0 13px;height:56px;display:flex;align-items:center;border-bottom:2px solid transparent;text-decoration:none;transition:color .15s}
+.nav-links a:hover,.nav-links a.on{color:var(--ink)}
+.nav-links a.on{border-bottom-color:var(--ink)}
+.nav-right{display:flex;gap:8px}
+.btn-o{height:32px;padding:0 14px;border:1px solid var(--b2);border-radius:var(--r);background:transparent;font-size:12px;font-family:var(--sans);cursor:pointer;color:var(--ink2);transition:background .15s}
+.btn-o:hover{background:var(--s3)}
+.btn-f{height:32px;padding:0 16px;border:none;border-radius:var(--r);background:var(--ink);font-size:12px;font-family:var(--sans);cursor:pointer;color:var(--s);font-weight:500;transition:opacity .15s;text-decoration:none;display:flex;align-items:center}
+.btn-f:hover{opacity:.82}
+
+.hero{background:var(--s);border-bottom:1px solid var(--b);padding:4.5rem 2rem 3.5rem}
+.hero-inner{max-width:var(--max);margin:0 auto}
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--ink4);text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:9px}
+.eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0;animation:pulse 2.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-family:var(--serif);font-size:48px;font-weight:400;letter-spacing:-2px;line-height:1.07;color:var(--ink);margin-bottom:1.25rem}
+h1 em{font-style:italic;color:var(--green)}
+.hero-sub{font-size:15px;color:var(--ink3);line-height:1.72;max-width:520px;margin-bottom:2rem;font-weight:300}
+.install-box{background:var(--s2);border:1px solid var(--b);border-radius:var(--r2);padding:14px 18px;font-family:var(--mono);font-size:13px;display:inline-flex;align-items:center;gap:14px;margin-bottom:2rem;max-width:100%;overflow-x:auto}
+.install-box-prompt{color:var(--ink4)}
+.install-box-cmd{color:var(--ink)}
+.copy-hero{font-family:var(--mono);font-size:10px;padding:4px 11px;border:1px solid var(--b2);border-radius:4px;background:var(--s);color:var(--ink3);cursor:pointer;flex-shrink:0;transition:all .12s}
+.copy-hero:hover{background:var(--ink);border-color:var(--ink);color:var(--s)}
+.copy-hero.done{background:var(--green);border-color:var(--green);color:#fff}
+.hero-controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:3rem}
+.search-box{display:flex;align-items:center;gap:10px;height:44px;padding:0 15px;border:1px solid var(--b2);border-radius:var(--r2);background:var(--s);flex:1;min-width:260px;max-width:480px;transition:border-color .15s}
+.search-box:focus-within{border-color:var(--green)}
+.search-box svg{width:14px;height:14px;color:var(--ink4);flex-shrink:0}
+.search-box input{border:none;outline:none;background:transparent;font-size:14px;font-family:var(--sans);color:var(--ink);flex:1}
+.search-box input::placeholder{color:var(--ink4)}
+.sort-select{height:44px;padding:0 13px;border:1px solid var(--b2);border-radius:var(--r2);background:var(--s);font-size:13px;font-family:var(--sans);color:var(--ink2);outline:none;cursor:pointer}
+.kpis{display:flex;gap:3rem;padding-top:2.5rem;border-top:1px solid var(--b);flex-wrap:wrap}
+.kpi-n{font-family:var(--serif);font-size:28px;font-style:italic;color:var(--ink);letter-spacing:-.5px}
+.kpi-l{font-family:var(--mono);font-size:10px;color:var(--ink4);letter-spacing:.5px;margin-top:3px;text-transform:uppercase}
+
+.page-wrap{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:220px 1fr;min-height:600px}
+.sidebar{background:var(--s);border-right:1px solid var(--b);padding:1.5rem 1.25rem;position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto}
+.side-lbl{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--ink4);text-transform:uppercase;margin-bottom:10px}
+.side-lbl+.side-lbl,.side-hr+.side-lbl{margin-top:0}
+.cat-btn{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-radius:var(--r);cursor:pointer;font-size:13px;color:var(--ink2);transition:background .1s,color .1s;user-select:none}
+.cat-btn:hover{background:var(--s3);color:var(--ink)}
+.cat-btn.on{background:var(--ink);color:var(--s)}
+.cat-btn.on .cat-n{background:rgba(255,255,255,.15);color:var(--s)}
+.cat-n{font-family:var(--mono);font-size:10px;color:var(--ink4);background:var(--s3);padding:1px 7px;border-radius:3px}
+.side-hr{border:none;border-top:1px solid var(--b);margin:1.25rem 0}
+.frow{display:flex;align-items:center;gap:8px;padding:5px 0}
+.frow input{accent-color:var(--ink);cursor:pointer;width:14px;height:14px}
+.frow label{font-size:13px;color:var(--ink2);cursor:pointer}
+.side-link{display:block;font-size:12px;color:var(--ink3);text-decoration:none;padding:5px 0;transition:color .12s}
+.side-link:hover{color:var(--ink)}
+
+.main{padding:1.5rem 2rem 4rem}
+.main-top{display:flex;align-items:center;margin-bottom:1.25rem}
+.res-count{font-family:var(--mono);font-size:11px;color:var(--ink4)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(296px,1fr));gap:1px;background:var(--b);border:1px solid var(--b);border-radius:var(--r4);overflow:hidden}
+
+.card{background:var(--s);padding:1.5rem;cursor:pointer;position:relative;transition:background .12s}
+.card:hover{background:var(--s2)}
+.card-corner{position:absolute;top:1.5rem;right:1.5rem}
+.flag{font-family:var(--mono);font-size:10px;letter-spacing:.3px;padding:2px 8px;border-radius:3px}
+.flag-off{background:var(--ink);color:var(--s)}
+.flag-ver{background:var(--s3);color:var(--ink3);border:1px solid var(--b)}
+.card-cat{font-family:var(--mono);font-size:10px;color:var(--ink4);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:9px}
+.card-name{font-family:var(--serif);font-size:20px;font-weight:400;letter-spacing:-.3px;color:var(--ink);margin-bottom:3px;line-height:1.2}
+.card-author{font-family:var(--mono);font-size:11px;color:var(--ink4);margin-bottom:11px}
+.card-desc{font-size:13px;color:var(--ink3);line-height:1.6;margin-bottom:13px;font-weight:300}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:15px}
+.tag{font-family:var(--mono);font-size:10px;color:var(--ink4);border:1px solid var(--b);padding:2px 8px;border-radius:3px}
+.card-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--b);padding-top:12px}
+.card-stats{display:flex;gap:14px}
+.stat{font-family:var(--mono);font-size:11px;color:var(--ink4);display:flex;align-items:center;gap:5px}
+.stat svg{width:11px;height:11px;opacity:.45}
+.cp-btn{font-family:var(--mono);font-size:10px;padding:5px 12px;border:1px solid var(--b2);border-radius:var(--r);background:transparent;color:var(--ink3);cursor:pointer;transition:all .12s}
+.cp-btn:hover{background:var(--ink);border-color:var(--ink);color:var(--s)}
+.cp-btn.done{background:var(--green);border-color:var(--green);color:#fff}
+
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(5,5,5,.6);z-index:200;padding:2.5rem 1.5rem;overflow-y:auto;align-items:flex-start;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{background:var(--s);border-radius:var(--r4);width:100%;max-width:600px;border:1px solid var(--b);overflow:hidden;margin:0 auto}
+.m-head{padding:2rem 2rem 1.5rem;border-bottom:1px solid var(--b)}
+.m-toprow{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1.25rem}
+.m-close{width:28px;height:28px;border:1px solid var(--b);border-radius:50%;background:transparent;cursor:pointer;font-size:13px;color:var(--ink3);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .12s}
+.m-close:hover{background:var(--s3)}
+.m-cat{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--ink4);text-transform:uppercase;margin-bottom:8px}
+.m-name{font-family:var(--serif);font-size:28px;font-weight:400;letter-spacing:-.6px;margin-bottom:4px}
+.m-by{font-family:var(--mono);font-size:11px;color:var(--ink4)}
+.m-badges{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
+.m-badge{font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:4px}
+.m-badge-off{background:var(--ink);color:var(--s)}
+.m-badge-ver{border:1px solid var(--b);color:var(--ink3)}
+.m-body{padding:1.75rem 2rem}
+.m-desc{font-size:14px;color:var(--ink2);line-height:1.75;font-weight:300;margin-bottom:1.5rem}
+.m-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1.5rem}
+.m-kpi{background:var(--s2);border-radius:var(--r2);padding:13px;text-align:center}
+.m-kpi-n{font-family:var(--serif);font-size:22px;font-style:italic;color:var(--green)}
+.m-kpi-l{font-family:var(--mono);font-size:10px;color:var(--ink4);margin-top:3px;letter-spacing:.5px;text-transform:uppercase}
+.m-lbl{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--ink4);text-transform:uppercase;margin-bottom:9px}
+.code-blk{background:var(--s2);border:1px solid var(--b);border-radius:var(--r2);padding:13px 15px;font-family:var(--mono);font-size:12px;color:var(--ink2);margin-bottom:1.5rem;display:flex;align-items:center;justify-content:space-between;gap:12px;overflow-x:auto}
+.code-blk code{word-break:break-all;flex:1}
+.code-cp{font-family:var(--mono);font-size:10px;padding:5px 12px;border:1px solid var(--b2);border-radius:var(--r);background:var(--s);color:var(--ink3);cursor:pointer;flex-shrink:0;transition:all .12s}
+.code-cp:hover{background:var(--ink);border-color:var(--ink);color:var(--s)}
+.code-cp.done{background:var(--green);border-color:var(--green);color:#fff}
+.tools-list{border:1px solid var(--b);border-radius:var(--r2);overflow:hidden;margin-bottom:1.5rem}
+.tool-row{padding:11px 14px;background:var(--s);border-bottom:1px solid var(--b)}
+.tool-row:last-child{border-bottom:none}
+.tool-fn{font-family:var(--mono);font-size:12px;color:var(--green);font-weight:500}
+.tool-d{font-size:12px;color:var(--ink4);margin-top:2px;font-weight:300}
+.m-tags{display:flex;flex-wrap:wrap;gap:5px}
+.m-repo-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--green);text-decoration:none;border:1px solid var(--b);border-radius:var(--r);padding:7px 14px;margin-top:1.25rem;transition:background .12s}
+.m-repo-link:hover{background:var(--s3)}
+.m-repo-link svg{width:12px;height:12px;flex-shrink:0}
+
+.empty{padding:5rem 2rem;text-align:center;grid-column:1/-1}
+.empty-title{font-family:var(--serif);font-size:22px;font-style:italic;color:var(--ink3);margin-bottom:.5rem}
+.empty-sub{font-family:var(--mono);font-size:12px;color:var(--ink4)}
+
+footer{background:var(--s);border-top:1px solid var(--b);padding:2.5rem 2rem}
+.foot-inner{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.foot-wm{font-family:var(--serif);font-size:18px;font-style:italic;color:var(--ink3)}
+.foot-links{display:flex;gap:1.5rem}
+.foot-links a{font-size:12px;color:var(--ink4);text-decoration:none}
+.foot-links a:hover{color:var(--ink)}
+.foot-copy{font-family:var(--mono);font-size:11px;color:var(--ink4)}
+
+@media(max-width:720px){
+  .page-wrap{grid-template-columns:1fr}
+  .sidebar{position:static;height:auto;border-right:none;border-bottom:1px solid var(--b)}
+  .nav-links{display:none}
+  h1{font-size:34px;letter-spacing:-1px}
+  .kpis{gap:2rem}
+  .main{padding:1.25rem 1rem 3rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div style="display:flex;align-items:center;gap:2rem">
+      <a class="wordmark" href="#">MCPHub <span class="wm-badge">open source</span></a>
+      <div class="nav-links">
+        <a class="on" href="./index.html">Registry</a>
+        <a href="./install.html">Install</a>
+        <a href="https://github.com/modelcontextprotocol/servers" target="_blank" rel="noopener">MCP Docs</a>
+        <a href="https://github.com/Diwakarsrd/MCPHUB/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Submit a server</a>
+        <a href="https://github.com/Diwakarsrd/MCPHUB" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="nav-right">
+      <a class="btn-f" href="https://github.com/Diwakarsrd/MCPHUB/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Submit a server</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">
+      <span class="eyebrow-dot"></span>
+      Model Context Protocol &middot; community registry &middot; MIT license &middot; free forever
+    </div>
+    <h1>The open registry for<br><em>MCP servers</em></h1>
+    <p class="hero-sub">Discover, install, and publish MCP servers. Connect any AI agent to any tool, database, or API &mdash; in one command. No accounts. No lock-in. Fully community-driven.</p>
+
+    <div class="install-box">
+      <span class="install-box-prompt">$</span>
+      <span class="install-box-cmd">npm install -g mcphub</span>
+      <button class="copy-hero" id="hero-copy" onclick="copyHero()">copy</button>
+    </div>
+
+    <div class="hero-controls">
+      <div class="search-box">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10 10l3 3" stroke-linecap="round"/></svg>
+        <input type="text" id="search-inp" placeholder="Search servers, tags, categories&hellip;" autocomplete="off" spellcheck="false"/>
+      </div>
+      <select class="sort-select" id="sort-inp">
+        <option value="stars">Most starred</option>
+        <option value="installs">Most installed</option>
+        <option value="recent">Recently added</option>
+        <option value="name">A &rarr; Z</option>
+      </select>
+    </div>
+
+    <div class="kpis">
+      <div><div class="kpi-n" id="kpi-total">22</div><div class="kpi-l">servers</div></div>
+      <div><div class="kpi-n">14 categories</div><div class="kpi-l">&nbsp;</div></div>
+      <div><div class="kpi-n">MIT</div><div class="kpi-l">licensed</div></div>
+      <div><div class="kpi-n">100%</div><div class="kpi-l">community</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="page-wrap">
+  <aside class="sidebar">
+    <div class="side-lbl">Category</div>
+    <div id="cat-list"></div>
+    <hr class="side-hr"/>
+    <div class="side-lbl">Filter</div>
+    <div class="frow"><input type="checkbox" id="f-off"/><label for="f-off">Official only</label></div>
+    <div class="frow"><input type="checkbox" id="f-ver"/><label for="f-ver">Verified only</label></div>
+    <hr class="side-hr"/>
+    <div class="side-lbl">Links</div>
+    <a class="side-link" href="https://github.com/Diwakarsrd/MCPHUB" target="_blank" rel="noopener">GitHub repository</a>
+    <a class="side-link" href="https://github.com/Diwakarsrd/MCPHUB/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Submit a server</a>
+    <a class="side-link" href="https://github.com/Diwakarsrd/MCPHUB/blob/main/cli/README.md" target="_blank" rel="noopener">CLI documentation</a>
+    <a class="side-link" href="https://modelcontextprotocol.io" target="_blank" rel="noopener">MCP specification</a>
+    <a class="side-link" href="https://github.com/modelcontextprotocol/servers" target="_blank" rel="noopener">Official MCP servers</a>
+  </aside>
+  <main class="main">
+    <div class="main-top"><span class="res-count" id="res-count"></span></div>
+    <div class="grid" id="grid"></div>
+  </main>
+</div>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-wm">MCPHub</div>
+    <div class="foot-links">
+      <a href="https://github.com/Diwakarsrd/MCPHUB" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/Diwakarsrd/MCPHUB/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute</a>
+      <a href="https://github.com/Diwakarsrd/MCPHUB/blob/main/registry/servers.json" target="_blank" rel="noopener">Registry JSON</a>
+      <a href="https://github.com/Diwakarsrd/MCPHUB/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+    </div>
+    <div class="foot-copy">Free &amp; open source &middot; community maintained</div>
+  </div>
+</footer>
+
+<div class="modal-bg" id="modal-bg">
+  <div class="modal" id="modal-inner"></div>
+</div>
+
+<script>
+const SERVERS=[
+  {id:1,name:"filesystem",author:"modelcontextprotocol",cat:"Storage",desc:"Read, write, move, and search files on your local machine. Full POSIX path support with configurable sandboxing.",tags:["files","local","fs","posix"],stars:12400,ins:8200,added:"2024-11-01",official:true,verified:true,tools:[{n:"read_file",d:"Read file contents by path."},{n:"write_file",d:"Write or overwrite a file."},{n:"list_directory",d:"List files and subdirectories."},{n:"search_files",d:"Glob search across directories."},{n:"move_file",d:"Move or rename a file."}],cmd:"npx @modelcontextprotocol/server-filesystem ~/Documents",url:"https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem"},
+  {id:2,name:"github",author:"modelcontextprotocol",cat:"Dev Tools",desc:"Full GitHub API — repos, issues, pull requests, actions, releases, and code search. Authenticated via personal access token.",tags:["github","git","ci","devops","issues"],stars:9800,ins:6100,added:"2024-11-01",official:true,verified:true,tools:[{n:"list_repos",d:"List repos for a user or org."},{n:"create_issue",d:"Open a new GitHub issue."},{n:"search_code",d:"Search code across GitHub."},{n:"get_pull_request",d:"Fetch pull request details."},{n:"create_pull_request",d:"Open a new pull request."},{n:"push_files",d:"Push files to a repository branch."}],cmd:"npx @modelcontextprotocol/server-github",url:"https://github.com/modelcontextprotocol/servers/tree/main/src/github"},
+  {id:3,name:"postgres",author:"modelcontextprotocol",cat:"Databases",desc:"Connect to any PostgreSQL database. Run queries, inspect schemas, and manage tables with read/write access modes.",tags:["postgres","sql","database","rdbms"],stars:7200,ins:4800,added:"2024-11-01",official:true,verified:true,tools:[{n:"query",d:"Execute a SQL SELECT."},{n:"execute",d:"Run INSERT, UPDATE, or DELETE."},{n:"list_tables",d:"List all tables in schema."},{n:"describe_table",d:"Show columns, types, constraints."}],cmd:"npx @modelcontextprotocol/server-postgres postgresql://localhost/mydb",url:"https://github.com/modelcontextprotocol/servers/tree/main/src/postgres"},
+  {id:4,name:"memory",author:"modelcontextprotocol",cat:"AI/ML",desc:"A knowledge graph-based persistent memory system. Store and retrieve facts, entities, and relationships across AI sessions.",tags:["memory","knowledge-graph","persistence","rag"],stars:5800,ins:3900,added:"2024-11-01",official:true,verified:true,tools:[{n:"create_entities",d:"Create new entities in the graph."},{n:"create_relations",d:"Create relations between entities."},{n:"search_nodes",d:"Search for nodes in the graph."},{n:"open_nodes",d:"Retrieve specific nodes by name."},{n:"delete_entities",d:"Remove entities and relations."}],cmd:"npx @modelcontextprotocol/server-memory",url:"https://github.com/modelcontextprotocol/servers/tree/main/src/memory"},
+  {id:5,name:"sequential-thinking",author:"modelcontextprotocol",cat:"AI/ML",desc:"Enables dynamic, reflective problem-solving through structured thought sequences. Ideal for complex multi-step reasoning.",tags:["reasoning","thinking","planning","reflection"],stars:4900,ins:3300,added:"2024-11-01",official:true,verified:true,tools:[{n:"sequentialthinking",d:"Process a problem through structured, revisable sequential reasoning steps."}],cmd:"npx @modelcontextprotocol/server-sequential-thinking",url:"https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking"},
+  {id:6,name:"slack",author:"modelcontextprotocol",cat:"Productivity",desc:"Post messages, read channels, search conversations, and manage your Slack workspace via the Web API.",tags:["slack","messaging","team","comms"],stars:5400,ins:3200,added:"2024-11-01",official:true,verified:true,tools:[{n:"slack_post_message",d:"Send a message to a channel or DM."},{n:"slack_list_channels",d:"List all channels."},{n:"slack_search_messages",d:"Full-text search messages."},{n:"slack_get_thread_replies",d:"Fetch all replies in a thread."}],cmd:"npx @modelcontextprotocol/server-slack",url:"https://github.com/modelcontextprotocol/servers/tree/main/src/slack"},
+  {id:7,name:"brave-search",author:"modelcontextprotocol",cat:"Search",desc:"Real-time web and news search via the Brave Search API. Privacy-preserving, no tracking, structured responses.",tags:["search","web","brave","realtime","news"],stars:6100,ins:5900,added:"2024-11-01",official:true,verified:true,tools:[{n:"brave_web_search",d:"Search the open web with ranked results."},{n:"brave_local_search",d:"Find local businesses near a location."}],cmd:"npx @modelcontextprotocol/server-brave-search",url:"https://github.com/modelcontextprotocol/servers/tree/main/src/brave-search"},
+  {id:8,name:"puppeteer",author:"modelcontextprotocol",cat:"Automation",desc:"Browser automation via Puppeteer. Navigate, screenshot, click, fill forms, and extract data from any website.",tags:["browser","automation","scraping","chrome","headless"],stars:5100,ins:3400,added:"2024-11-01",official:true,verified:true,tools:[{n:"puppeteer_navigate",d:"Navigate to a URL."},{n:"puppeteer_screenshot",d:"Capture a full-page screenshot."},{n:"puppeteer_click",d:"Click a DOM element by selector."},{n:"puppeteer_fill",d:"Fill an input field."},{n:"puppeteer_evaluate",d:"Execute JavaScript in the page."}],cmd:"npx @modelcontextprotocol/server-puppeteer",url:"https://github.com/modelcontextprotocol/servers/tree/main/src/puppeteer"},
+  {id:9,name:"sqlite",author:"modelcontextprotocol",cat:"Databases",desc:"Interact with a local SQLite database. Run queries, create tables, insert data — no server required.",tags:["sqlite","sql","database","local","embedded"],stars:4600,ins:3100,added:"2024-11-01",official:true,verified:true,tools:[{n:"read_query",d:"Execute a SELECT and return results."},{n:"write_query",d:"Execute INSERT, UPDATE, or DELETE."},{n:"list_tables",d:"List all tables."},{n:"describe_table",d:"Show schema for a table."},{n:"create_table",d:"Create a new table."}],cmd:"npx @modelcontextprotocol/server-sqlite ./my-database.db",url:"https://github.com/modelcontextprotocol/servers/tree/main/src/sqlite"},
+  {id:10,name:"git",author:"modelcontextprotocol",cat:"Dev Tools",desc:"Run Git operations on local repositories: status, diff, log, commit, branch, and more — without leaving your AI session.",tags:["git","version-control","local","commits","diff"],stars:4200,ins:2800,added:"2024-11-01",official:true,verified:true,tools:[{n:"git_status",d:"Show working tree status."},{n:"git_diff",d:"Show changes between commits."},{n:"git_log",d:"Show the commit logs."},{n:"git_commit",d:"Record changes to the repo."},{n:"git_create_branch",d:"Create a new branch."}],cmd:"uvx mcp-server-git --repository /path/to/repo",url:"https://github.com/modelcontextprotocol/servers/tree/main/src/git"},
+  {id:11,name:"fetch",author:"modelcontextprotocol",cat:"APIs",desc:"Fetch any URL and return its content as clean markdown or raw text. HTML-to-markdown conversion included.",tags:["http","fetch","web","scraping","html","markdown"],stars:4000,ins:2600,added:"2024-11-01",official:true,verified:true,tools:[{n:"fetch",d:"Fetch a URL and return its content as markdown or raw text."}],cmd:"uvx mcp-server-fetch",url:"https://github.com/modelcontextprotocol/servers/tree/main/src/fetch"},
+  {id:12,name:"stripe",author:"stripe",cat:"Payments",desc:"Query customers, subscriptions, invoices, and payment intents. Pull live Stripe data into AI-powered billing workflows.",tags:["stripe","payments","billing","saas","subscriptions"],stars:4800,ins:2900,added:"2024-12-01",official:true,verified:true,tools:[{n:"list_customers",d:"List Stripe customers."},{n:"create_customer",d:"Create a new customer."},{n:"list_invoices",d:"List invoices with status filters."},{n:"retrieve_balance",d:"Get the account balance."}],cmd:"npx @stripe/mcp --tools=all",url:"https://github.com/stripe/agent-toolkit"},
+  {id:13,name:"notion",author:"makenotion",cat:"Productivity",desc:"Read and write Notion pages, databases, and blocks. Purpose-built for AI-native knowledge management.",tags:["notion","docs","knowledge","wiki","pages"],stars:3700,ins:2800,added:"2025-01-10",official:true,verified:true,tools:[{n:"notion_retrieve_page",d:"Retrieve a page by ID."},{n:"notion_create_page",d:"Create a new page in a database."},{n:"notion_query_database",d:"Query a database with filters."},{n:"notion_update_page",d:"Update properties on a page."}],cmd:"npx @notionhq/notion-mcp-server",url:"https://github.com/makenotion/notion-mcp-server"},
+  {id:14,name:"redis",author:"redis",cat:"Databases",desc:"Get, set, expire keys, pub/sub, and inspect your Redis keyspace from any AI agent.",tags:["redis","cache","kv","pubsub","keyvalue"],stars:3900,ins:2100,added:"2025-01-20",official:true,verified:true,tools:[{n:"get",d:"Get a value by key."},{n:"set",d:"Set a key with optional TTL."},{n:"delete",d:"Delete one or more keys."},{n:"keys",d:"List keys matching a glob."}],cmd:"npx @redis/mcp-server",url:"https://github.com/redis/mcp-redis"},
+  {id:15,name:"gdrive",author:"modelcontextprotocol",cat:"Productivity",desc:"Search, read, and list files from Google Drive. Supports Docs, Sheets, PDFs with full text extraction.",tags:["google","drive","docs","sheets","files"],stars:3200,ins:2100,added:"2024-11-01",official:true,verified:true,tools:[{n:"search",d:"Search Drive files by name or content."},{n:"read_file",d:"Read the content of a Drive file."}],cmd:"npx @modelcontextprotocol/server-gdrive",url:"https://github.com/modelcontextprotocol/servers/tree/main/src/gdrive"},
+  {id:16,name:"docker",author:"ckreiling",cat:"Dev Tools",desc:"List containers, inspect images, stream logs, and exec commands inside Docker containers via the daemon socket.",tags:["docker","containers","devops","daemon","infra"],stars:3500,ins:2200,added:"2025-02-01",official:false,verified:true,tools:[{n:"list_containers",d:"List all running and stopped containers."},{n:"get_logs",d:"Stream stdout/stderr from a container."},{n:"run_container",d:"Create and start a new container."},{n:"exec_in_container",d:"Run a command inside a container."}],cmd:"npx mcp-server-docker",url:"https://github.com/ckreiling/mcp-server-docker"},
+  {id:17,name:"linear",author:"linear",cat:"Dev Tools",desc:"Create issues, update projects, and query your Linear workspace. Built for AI-assisted project management.",tags:["linear","issues","pm","planning","agile"],stars:2800,ins:1600,added:"2025-02-10",official:true,verified:true,tools:[{n:"create_issue",d:"Create a new issue."},{n:"list_issues",d:"List issues with filters."},{n:"update_issue",d:"Update state, assignee, labels."},{n:"list_teams",d:"List all teams."}],cmd:"npx mcp-linear",url:"https://github.com/linear/linear-mcp"},
+  {id:18,name:"qdrant",author:"qdrant",cat:"AI/ML",desc:"Semantic vector search powered by Qdrant. Embed, index, and query documents for RAG pipelines.",tags:["vector","embeddings","rag","qdrant","semantic"],stars:2900,ins:1700,added:"2025-03-01",official:true,verified:true,tools:[{n:"qdrant_store_memory",d:"Store a document in a collection."},{n:"qdrant_find_memories",d:"Semantic search over a collection."}],cmd:"npx mcp-server-qdrant",url:"https://github.com/qdrant/mcp-server-qdrant"},
+  {id:19,name:"vercel",author:"vercel",cat:"Cloud",desc:"Deploy and manage Vercel projects, deployments, domains, and environment variables from your AI agent.",tags:["vercel","deployment","hosting","serverless","domains"],stars:2100,ins:1400,added:"2025-03-01",official:true,verified:true,tools:[{n:"list_projects",d:"List all Vercel projects."},{n:"get_deployment",d:"Get details about a deployment."},{n:"list_deployments",d:"List deployments for a project."}],cmd:"npx @vercel/mcp-adapter",url:"https://github.com/vercel/mcp-adapter"},
+  {id:20,name:"sentry",author:"getsentry",cat:"Dev Tools",desc:"Query Sentry errors, issues, and releases. Bring real production error context into AI-powered debugging.",tags:["sentry","errors","monitoring","apm","observability"],stars:2200,ins:1400,added:"2025-02-20",official:true,verified:true,tools:[{n:"list_issues",d:"List Sentry issues with filters."},{n:"get_issue_details",d:"Fetch error with full stacktrace."},{n:"list_projects",d:"List all projects."}],cmd:"uvx mcp-server-sentry --auth-token YOUR_TOKEN",url:"https://github.com/getsentry/sentry-mcp"},
+  {id:21,name:"playwright",author:"executeautomation",cat:"Automation",desc:"Browser automation using Playwright. Supports Chromium, Firefox, and WebKit — navigate, interact, extract data.",tags:["playwright","browser","automation","testing","e2e"],stars:2600,ins:1700,added:"2025-02-05",official:false,verified:true,tools:[{n:"playwright_navigate",d:"Navigate to a URL."},{n:"playwright_screenshot",d:"Take a screenshot."},{n:"playwright_click",d:"Click an element."},{n:"playwright_fill",d:"Fill an input field."},{n:"playwright_get_text_content",d:"Extract all text from the page."}],cmd:"npx @executeautomation/playwright-mcp-server",url:"https://github.com/executeautomation/mcp-playwright"},
+  {id:22,name:"arxiv",author:"blazickjp",cat:"Research",desc:"Search and read arXiv papers. Retrieve abstracts, PDFs, citation metadata, and author profiles.",tags:["arxiv","research","papers","science","ml"],stars:1800,ins:1100,added:"2025-03-10",official:false,verified:true,tools:[{n:"search_papers",d:"Search arXiv by keyword or author."},{n:"get_paper",d:"Fetch metadata and abstract."},{n:"download_paper",d:"Download the full paper PDF."}],cmd:"uvx arxiv-mcp-server",url:"https://github.com/blazickjp/arxiv-mcp-server"},
+];
+
+const CATS=["All",...[...new Set(SERVERS.map(s=>s.cat))].sort()];
+let activeCat="All",q="",sortBy="stars",offOnly=false,verOnly=false;
+
+function fmt(n){return n>=1000?(n/1000).toFixed(1)+'k':String(n);}
+function fmtIns(n){return n>=1000?(n/1000).toFixed(1)+'k/day':n+'/day';}
+
+function filtered(){
+  let l=[...SERVERS];
+  if(activeCat!=="All")l=l.filter(s=>s.cat===activeCat);
+  if(q){const qq=q.toLowerCase();l=l.filter(s=>s.name.includes(qq)||s.desc.toLowerCase().includes(qq)||s.author.toLowerCase().includes(qq)||s.cat.toLowerCase().includes(qq)||s.tags.some(t=>t.includes(qq)));}
+  if(offOnly)l=l.filter(s=>s.official);
+  if(verOnly)l=l.filter(s=>s.verified);
+  if(sortBy==="stars")l.sort((a,b)=>b.stars-a.stars);
+  else if(sortBy==="installs")l.sort((a,b)=>b.ins-a.ins);
+  else if(sortBy==="recent")l.sort((a,b)=>b.added.localeCompare(a.added));
+  else l.sort((a,b)=>a.name.localeCompare(b.name));
+  return l;
+}
+
+function renderCats(){
+  const cc={All:SERVERS.length};SERVERS.forEach(s=>{cc[s.cat]=(cc[s.cat]||0)+1;});
+  document.getElementById('cat-list').innerHTML=CATS.map(c=>`<div class="cat-btn${activeCat===c?' on':''}" onclick="setCat('${c}')"><span>${c}</span><span class="cat-n">${cc[c]}</span></div>`).join('');
+}
+
+function renderGrid(){
+  const l=filtered();
+  document.getElementById('res-count').textContent=l.length+' servers';
+  if(!l.length){
+    document.getElementById('grid').innerHTML='<div class="empty"><div class="empty-title">No servers found</div><div class="empty-sub">Try different search terms or clear filters</div></div>';
+    return;
+  }
+  document.getElementById('grid').innerHTML=l.map(s=>`
+    <div class="card" onclick="openModal(${s.id})">
+      <div class="card-corner">${s.official?'<span class="flag flag-off">official</span>':s.verified?'<span class="flag flag-ver">verified</span>':''}</div>
+      <div class="card-cat">${s.cat}</div>
+      <div class="card-name">${s.name}</div>
+      <div class="card-author">by ${s.author}</div>
+      <div class="card-desc">${s.desc}</div>
+      <div class="tags">${s.tags.slice(0,4).map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      <div class="card-foot">
+        <div class="card-stats">
+          <span class="stat"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><polygon points="6,1 7.5,4.5 11,4.8 8.5,7 9.2,11 6,9 2.8,11 3.5,7 1,4.8 4.5,4.5"/></svg>${fmt(s.stars)}</span>
+          <span class="stat"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 1v8M3 6l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/><path d="M1 10h10" stroke-linecap="round"/></svg>${fmtIns(s.ins)}</span>
+        </div>
+        <button class="cp-btn" onclick="cpBtn(event,'${s.cmd.replace(/'/g,"\\'")}',this)">copy install</button>
+      </div>
+    </div>`).join('');
+}
+
+function setCat(c){activeCat=c;renderCats();renderGrid();}
+
+function cpBtn(e,cmd,btn){
+  e.stopPropagation();
+  try{navigator.clipboard.writeText(cmd);}catch(x){}
+  btn.textContent='copied';btn.classList.add('done');
+  setTimeout(()=>{btn.textContent='copy install';btn.classList.remove('done');},1600);
+}
+
+function openModal(id){
+  const s=SERVERS.find(x=>x.id===id);
+  const badges=[];
+  if(s.official)badges.push('<span class="m-badge m-badge-off">official</span>');
+  if(s.verified)badges.push('<span class="m-badge m-badge-ver">verified</span>');
+  document.getElementById('modal-inner').innerHTML=`
+    <div class="m-head">
+      <div class="m-toprow">
+        <div>
+          <div class="m-cat">${s.cat} &middot; by ${s.author} &middot; ${s.added.slice(0,7)}</div>
+          <div class="m-name">${s.name}</div>
+          <div class="m-by">${s.tags.join(', ')}</div>
+        </div>
+        <button class="m-close" onclick="closeModal()">&#x2715;</button>
+      </div>
+      ${badges.length?`<div class="m-badges">${badges.join('')}</div>`:''}
+    </div>
+    <div class="m-body">
+      <p class="m-desc">${s.desc}</p>
+      <div class="m-kpis">
+        <div class="m-kpi"><div class="m-kpi-n">${fmt(s.stars)}</div><div class="m-kpi-l">stars</div></div>
+        <div class="m-kpi"><div class="m-kpi-n">${fmtIns(s.ins)}</div><div class="m-kpi-l">installs</div></div>
+        <div class="m-kpi"><div class="m-kpi-n">${s.tools.length}</div><div class="m-kpi-l">tools</div></div>
+      </div>
+      <div class="m-lbl">Install command</div>
+      <div class="code-blk"><code>${s.cmd}</code><button class="code-cp" onclick="cpCode(this,'${s.cmd.replace(/'/g,"\\'")}')">copy</button></div>
+      <div class="m-lbl">Tools &mdash; ${s.tools.length}</div>
+      <div class="tools-list">${s.tools.map(t=>`<div class="tool-row"><div class="tool-fn">${t.n}</div><div class="tool-d">${t.d}</div></div>`).join('')}</div>
+      <a class="m-repo-link" href="${s.url}" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 10L10 2M4 2h6v6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        View on GitHub
+      </a>
+    </div>`;
+  document.getElementById('modal-bg').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(){
+  document.getElementById('modal-bg').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function cpCode(btn,cmd){
+  try{navigator.clipboard.writeText(cmd);}catch(x){}
+  btn.textContent='copied';btn.classList.add('done');
+  setTimeout(()=>{btn.textContent='copy';btn.classList.remove('done');},1600);
+}
+
+function copyHero(){
+  try{navigator.clipboard.writeText('npm install -g mcphub');}catch(x){}
+  const btn=document.getElementById('hero-copy');
+  btn.textContent='copied';btn.classList.add('done');
+  setTimeout(()=>{btn.textContent='copy';btn.classList.remove('done');},1600);
+}
+
+document.getElementById('modal-bg').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+document.getElementById('search-inp').addEventListener('input',e=>{q=e.target.value.toLowerCase().trim();renderGrid();});
+document.getElementById('sort-inp').addEventListener('change',e=>{sortBy=e.target.value;renderGrid();});
+document.getElementById('f-off').addEventListener('change',e=>{offOnly=e.target.checked;renderGrid();});
+document.getElementById('f-ver').addEventListener('change',e=>{verOnly=e.target.checked;renderGrid();});
+
+renderCats();renderGrid();
+</script>
+</body>
+</html>
