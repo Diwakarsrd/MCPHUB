@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
-  "version": "1.0.0",
-  "updatedAt": "2026-04-10T00:00:00Z",
+   "version": "1.0.1",
+   "updatedAt": "2026-05-21T00:00:00Z",
   "servers": [
     {
       "name": "filesystem",
@@ -473,11 +473,40 @@
       "verified": true,
       "stars": 1800,
       "installsPerDay": 1100,
-      "addedAt": "2025-03-10",
+      "addedAt": "2026-03-10",
       "tools": [
         { "name": "search_papers", "description": "Search arXiv by keyword, author, or category." },
         { "name": "get_paper", "description": "Fetch paper metadata and abstract by arXiv ID." },
         { "name": "download_paper", "description": "Download the full paper PDF." }
+      ]
+    },
+    {
+      "name": "fast-html-mcp",
+      "author": "surfsense",
+      "description": "Five-tier MCP server for lightning-fast HTML generation from AI agents. Assembly, patch, read, raw, and consistency tiers with 15 tools, 22 components, and 25 templates. Sub-second cold starts, #id fast-path patching, AI-grade token compression.",
+      "category": "Dev Tools",
+      "tags": ["html", "templates", "components", "web", "dom", "typescript"],
+      "install": "npx -y @surfsense/fast-html-mcp",
+      "package": "@surfsense/fast-html-mcp",
+      "homepage": "https://github.com/Aimino-Tech/fast-html-mcp",
+      "license": "GPL-3.0",
+      "official": false,
+      "verified": false,
+      "stars": 0,
+      "installsPerDay": 0,
+      "addedAt": "2026-05-21",
+      "tools": [
+        { "name": "render_page", "description": "Compose pages from structured component specs using doT.js templates." },
+        { "name": "patch_html", "description": "Replace inner content of matched elements via CSS selectors." },
+        { "name": "set_attribute", "description": "Set an attribute on element(s) matched by CSS selector." },
+        { "name": "read_html", "description": "Analyze existing HTML in structure, content, compressed, or text mode." },
+        { "name": "write_raw_html", "description": "Write raw HTML string (optionally template-wrapped) to file." },
+        { "name": "format_html", "description": "Beautify an existing HTML file in-place." },
+        { "name": "preview_html", "description": "Render HTML string to a preview file without writing to disk." },
+        { "name": "propagate_edit", "description": "Propagate entity edit through dependency graph." },
+        { "name": "check_consistency", "description": "Audit document for stale cross-section references." },
+        { "name": "list_components", "description": "List available components, optionally filtered by category." },
+        { "name": "list_templates", "description": "List available templates, optionally filtered by category." }
       ]
     }
   ]
