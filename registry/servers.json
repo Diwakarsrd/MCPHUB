@@ -479,6 +479,41 @@
         { "name": "get_paper", "description": "Fetch paper metadata and abstract by arXiv ID." },
         { "name": "download_paper", "description": "Download the full paper PDF." }
       ]
+    },
+    {
+      "name": "socialmediascraper",
+      "author": "aistudio12",
+      "description": "MIT stdio adapter: search, inspect and preview a dated 197-operation social-data catalog offline. Paid execution is disabled by default with a zero process budget; live retrieval needs your own prepaid API key. Docs: https://socialmediascraper.org/docs/",
+      "category": "APIs",
+      "tags": [
+        "social-media",
+        "research",
+        "offline-planning",
+        "stdio"
+      ],
+      "install": "npm exec --yes --ignore-scripts --package=https://github.com/aistudio12/socialmediascraper-mcp-node/releases/download/v0.1.1/socialmediascraper-mcp-0.1.1.tgz -- socialmediascraper-mcp",
+      "homepage": "https://github.com/aistudio12/socialmediascraper-mcp-node",
+      "license": "MIT",
+      "official": false,
+      "verified": false,
+      "tools": [
+        {
+          "name": "search_operations",
+          "description": "Search the bundled dated operation catalog offline by query or platform."
+        },
+        {
+          "name": "inspect_operation",
+          "description": "Inspect parameters, pagination and snapshot price metadata offline."
+        },
+        {
+          "name": "preview_request",
+          "description": "Validate a proposed request locally and return an unsent URL/body/estimate preview."
+        },
+        {
+          "name": "execute_request",
+          "description": "Optional paid network retrieval; disabled by default. Requires prepaid key, explicit opt-in, positive process budget and confirmation."
+        }
+      ]
     }
   ]
 }
